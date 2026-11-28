@@ -1,0 +1,16 @@
+import { useState, type FormEvent } from 'react';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
+import { Building2, LoaderCircle, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog,DialogContent,DialogTitle,DialogDescription } from '@/components/ui/dialog';
+import { saveCompany, type Company } from '@/lib/data.functions';
+import { useWorkspace } from './workspace-provider';
+
+const extraFields=[['address','Endereço comercial'],['cep','CEP'],['maps','Link do Google Maps'],['place_id','Place ID'],['instagram','Instagram'],['facebook','Facebook'],['whatsapp','WhatsApp comercial'],['services','Principais serviços'],['audience','Público-alvo'],['region','Região de atendimento'],['notes','Observações']] as const;
+export function CompanyDialog({open,onOpenChange,company}:{open:boolean;onOpenChange:(open:boolean)=>void;company?:Company}){
+ const {data,refresh}=useWorkspace(); const save=useServerFn(saveCompany);const [busy,setBusy]=useState(false);
+ const details=company?.details && typeof company.details==='object'&&!Array.isArray(company.details)?company.details:{};
+ const submit=async(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();if(!data)return;const form=new FormData(e.currentTarget);setBusy(true);try{await save({data:{...(company?{id:company.id}:{}),name:String(form.get('name')),segment:String(form.get('segment')),city:String(form.get('city')),state:String(form.get('state')),website:String(form.get('website')),details:Object.fromEntries(extraFields.map(([key])=>[key,String(form.get(key)??'')]))}});await refresh();onOpenChange(false);toast.success(company?'Empresa atualizada.':'Empresa cadastrada com sucesso.');}catch(error){toast.error(error instanceof Error?error.message:'Não foi possível salvar.');}finally{setBusy(false);}};
+ return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent className="company-dialog"><div className="flex items-center gap-3"><div className="stat-icon"><Building2 size={18}/></div><DialogTitle>{company?'Editar empresa':'Cadastrar empresa'}</DialogTitle></div><DialogDescription>Informações comerciais para uma auditoria bem fundamentada.</DialogDescription><form onSubmit={submit}><div className="form-grid">{[['name','Nome comercial',company?.name],['segment','Segmento',company?.segment],['city','Cidade',company?.city],['state','Estado (UF)',company?.state],['website','Site',company?.website],...extraFields.map(([key,label])=>[key,label,typeof details[key]==='string'?details[key]:''])].map(([key,label,value])=>key&&<div className={key==='notes'?'field form-full':'field'} key={key}><label htmlFor={'company-'+key}>{label}{key==='name'?' *':''}</label><input id={'company-'+key} name={key} defaultValue={value??''} required={key==='name'} minLength={key==='name'?2:undefined} maxLength={key==='state'?2:undefined} placeholder={key==='website'?'https://suaempresa.com.br':undefined}/></div>)}</div><div className="form-actions"><Button variant="outline" type="button" onClick={()=>onOpenChange(false)}>Cancelar</Button><Button type="submit" disabled={busy}>{busy?<LoaderCircle className="animate-spin"/>:<Check/>}Salvar empresa</Button></div></form></DialogContent></Dialog>;
+}

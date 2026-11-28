@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795826293538,
+      "tag": "0000_konnexy_mvp",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795827204405,
+      "tag": "0001_enforce_audit_scoring",
+      "breakpoints": true
+    }
+  ]
+}

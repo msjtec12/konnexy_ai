@@ -1,0 +1,12 @@
+# Konnexy — Fase 1
+- [x] Integrações de agentes: catálogo MCP protegido, consentimento e consulta de empresas visíveis no navegador.
+- [ ] Validar conexão OAuth externa completa — alteração de assinatura recusada e aplicativo ainda não publicado.
+- [x] Painel e navegação em português, sem métricas fictícias.
+- [x] Perfis, acesso por e-mail/Google/Lovable e funções protegidas por organização.
+- [x] Cadastro e edição de empresas com persistência.
+- [x] Auditoria manual, pontuação e cobertura verificáveis.
+- [x] Plano de ação, propostas e exportação de relatórios PDF.
+- [x] Manifest e ícones, 23 testes e verificação mobile.
+- [x] Explicitar integrações, riscos e etapas pendentes em IMPLEMENTACAO.md.
+- [ ] Validar instalação e worker no aplicativo publicado — aguarda autorização de publicação; não há navegação offline.
+- [ ] Definir contato do controlador e retenção da política de privacidade — aguarda dados da Konnexy.

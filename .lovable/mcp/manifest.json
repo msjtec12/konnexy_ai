@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://zanwbyubfybtebkkvada.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "screenshot-perfect",
+      "version": "0.1.0",
+      "title": "Screenshot Perfect"
+    },
+    "tools": [
+      {
+        "name": "list_companies",
+        "title": "Consultar empresas",
+        "description": "Lista empresas ativas acessíveis ao usuário autorizado, sem dados de contato privados.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "query": {
+              "description": "Parte do nome da empresa.",
+              "type": "string",
+              "maxLength": 150
+            },
+            "limit": {
+              "default": 25,
+              "description": "Máximo de empresas a retornar.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_audits",
+        "title": "Consultar auditorias",
+        "description": "Consulta pontuações, cobertura e datas das auditorias acessíveis ao usuário autorizado.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "company_id": {
+              "description": "Identificador da empresa obtido em list_companies.",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "limit": {
+              "default": 25,
+              "description": "Máximo de auditorias a retornar.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_action_tasks",
+        "title": "Consultar plano de ação",
+        "description": "Lista tarefas e prazos dos planos acessíveis ao usuário autorizado, sem alterar seu status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "audit_id": {
+              "description": "Identificador da auditoria obtido em list_audits.",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "completed": {
+              "description": "Filtrar tarefas concluídas ou pendentes.",
+              "type": "boolean"
+            },
+            "limit": {
+              "default": 25,
+              "description": "Máximo de tarefas a retornar.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

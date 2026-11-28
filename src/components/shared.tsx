@@ -1,0 +1,12 @@
+import { type ReactNode } from 'react';
+import { type LucideIcon, FolderOpen } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useWorkspace } from './workspace-provider';
+
+export function PageHeading({title,description,children}:{title:string;description:string;children?:ReactNode}){return <div className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{children&&<div className="flex items-center gap-2">{children}</div>}</div>;}
+export function EmptyState({icon:Icon=FolderOpen,title,description,children}:{icon?:LucideIcon;title:string;description:string;children?:ReactNode}){return <div className="empty"><div className="empty-icon"><Icon size={22}/></div><h3>{title}</h3><p>{description}</p>{children}</div>;}
+export function ScoreRing({score}:{score:number|null}){return <div className="score-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle className="ring-track" cx="60" cy="60" r="49"/><circle className="ring-value" cx="60" cy="60" r="49" strokeDasharray={`${(score??0)*3.079} 308`}/></svg><div className="score-number">{score??'—'}<small>de 100 pontos</small></div></div>;}
+export function AccessPrompt(){const {setAuthOpen}=useWorkspace();return <EmptyState title="Seu espaço de trabalho está pronto" description="Entre na sua conta para acessar empresas e registrar suas análises."><Button onClick={()=>setAuthOpen(true)}>Entrar ou criar conta</Button></EmptyState>;}
+export function WorkspaceStatus(){const {error,loading,refresh}=useWorkspace();if(loading)return <div className="grid grid-cols-2 gap-4 py-6">{[1,2,3,4].map(i=><div key={i} className="h-28 animate-pulse rounded-md bg-muted"/>)}</div>;if(error)return <EmptyState title="Não foi possível carregar seu espaço" description={error.message}><Button variant="outline" onClick={()=>refresh()}>Tentar novamente</Button></EmptyState>;return null;}
+export function pageHead(title:string,description:string){return {meta:[{title:`${title} | Konnexy Audit AI`},{name:'description',content:description},{property:'og:title',content:`${title} | Konnexy Audit AI`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]};}
+export const dateLabel=(date:string)=>new Date(date).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
